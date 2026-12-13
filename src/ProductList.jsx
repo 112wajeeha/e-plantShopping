@@ -4,38 +4,45 @@ import { addItem } from './CartSlice';
 import CartItem from './CartItem';
 import './App.css';
 
+// Builds a self-contained thumbnail (no external image host, so it always loads)
+const makeImage = (emoji, bg) =>
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="${bg}"/><text x="200" y="195" font-size="130" text-anchor="middle">${emoji}</text></svg>`
+  );
+
 const plantsArray = [
   {
     category: 'Air Purifying Plants',
     plants: [
-      { name: 'Snake Plant', image: 'https://loremflickr.com/400/300/snakeplant?lock=1', description: 'Produces oxygen at night, improving air quality.', cost: '$15' },
-      { name: 'Spider Plant', image: 'https://loremflickr.com/400/300/spiderplant?lock=2', description: 'Filters formaldehyde and xylene from the air.', cost: '$12' },
-      { name: 'Peace Lily', image: 'https://loremflickr.com/400/300/peacelily?lock=3', description: 'Removes mold spores and purifies the air.', cost: '$18' },
-      { name: 'Boston Fern', image: 'https://loremflickr.com/400/300/fern?lock=4', description: 'Adds humidity to the air and removes toxins.', cost: '$20' },
-      { name: 'Rubber Plant', image: 'https://loremflickr.com/400/300/rubberplant?lock=5', description: 'Easy to care for and effective at absorbing toxins.', cost: '$17' },
-      { name: 'Aloe Vera', image: 'https://loremflickr.com/400/300/aloevera?lock=6', description: 'Purifies the air and its gel soothes skin burns.', cost: '$14' },
+      { name: 'Snake Plant', image: makeImage('🪴', '#c8e6c9'), description: 'Produces oxygen at night, improving air quality.', cost: '$15' },
+      { name: 'Spider Plant', image: makeImage('🪴', '#dcedc8'), description: 'Filters formaldehyde and xylene from the air.', cost: '$12' },
+      { name: 'Peace Lily', image: makeImage('🪴', '#b2dfdb'), description: 'Removes mold spores and purifies the air.', cost: '$18' },
+      { name: 'Boston Fern', image: makeImage('🪴', '#e8f5e9'), description: 'Adds humidity to the air and removes toxins.', cost: '$20' },
+      { name: 'Rubber Plant', image: makeImage('🪴', '#f0f4c3'), description: 'Easy to care for and effective at absorbing toxins.', cost: '$17' },
+      { name: 'Aloe Vera', image: makeImage('🪴', '#c5e1a5'), description: 'Purifies the air and its gel soothes skin burns.', cost: '$14' },
     ],
   },
   {
     category: 'Aromatic Fragrant Plants',
     plants: [
-      { name: 'Lavender', image: 'https://loremflickr.com/400/300/lavender?lock=7', description: 'Calming scent, used in aromatherapy.', cost: '$20' },
-      { name: 'Jasmine', image: 'https://loremflickr.com/400/300/jasmine?lock=8', description: 'Sweet-smelling flowers that perfume a room.', cost: '$18' },
-      { name: 'Rosemary', image: 'https://loremflickr.com/400/300/rosemary?lock=9', description: 'Invigorating fragrance, great for cooking.', cost: '$15' },
-      { name: 'Mint', image: 'https://loremflickr.com/400/300/mint,plant?lock=10', description: 'Refreshing aroma, used in teas and cooking.', cost: '$12' },
-      { name: 'Lemon Balm', image: 'https://loremflickr.com/400/300/lemonbalm?lock=11', description: 'Citrus scent that repels mosquitoes.', cost: '$14' },
-      { name: 'Hyacinth', image: 'https://loremflickr.com/400/300/hyacinth?lock=12', description: 'Rich floral fragrance with colorful blooms.', cost: '$22' },
+      { name: 'Lavender', image: makeImage('🌸', '#e1bee7'), description: 'Calming scent, used in aromatherapy.', cost: '$20' },
+      { name: 'Jasmine', image: makeImage('🌸', '#f8bbd0'), description: 'Sweet-smelling flowers that perfume a room.', cost: '$18' },
+      { name: 'Rosemary', image: makeImage('🌸', '#d1c4e9'), description: 'Invigorating fragrance, great for cooking.', cost: '$15' },
+      { name: 'Mint', image: makeImage('🌸', '#ffe0b2'), description: 'Refreshing aroma, used in teas and cooking.', cost: '$12' },
+      { name: 'Lemon Balm', image: makeImage('🌸', '#fff9c4'), description: 'Citrus scent that repels mosquitoes.', cost: '$14' },
+      { name: 'Hyacinth', image: makeImage('🌸', '#f3e5f5'), description: 'Rich floral fragrance with colorful blooms.', cost: '$22' },
     ],
   },
   {
     category: 'Medicinal Plants',
     plants: [
-      { name: 'Chamomile', image: 'https://loremflickr.com/400/300/chamomile?lock=13', description: 'Used in teas to promote relaxation and sleep.', cost: '$13' },
-      { name: 'Echinacea', image: 'https://loremflickr.com/400/300/echinacea?lock=14', description: 'Traditionally used to support the immune system.', cost: '$16' },
-      { name: 'Peppermint', image: 'https://loremflickr.com/400/300/peppermint?lock=15', description: 'Helps with digestion and headaches.', cost: '$11' },
-      { name: 'Calendula', image: 'https://loremflickr.com/400/300/calendula?lock=16', description: 'Soothes skin irritations and heals wounds.', cost: '$15' },
-      { name: 'Holy Basil (Tulsi)', image: 'https://loremflickr.com/400/300/basil?lock=17', description: 'Adaptogenic herb that helps reduce stress.', cost: '$14' },
-      { name: 'Feverfew', image: 'https://loremflickr.com/400/300/feverfew?lock=18', description: 'Used to relieve migraines and inflammation.', cost: '$17' },
+      { name: 'Chamomile', image: makeImage('🌿', '#b3e5fc'), description: 'Used in teas to promote relaxation and sleep.', cost: '$13' },
+      { name: 'Echinacea', image: makeImage('🌿', '#c8e6c9'), description: 'Traditionally used to support the immune system.', cost: '$16' },
+      { name: 'Peppermint', image: makeImage('🌿', '#ffccbc'), description: 'Helps with digestion and headaches.', cost: '$11' },
+      { name: 'Calendula', image: makeImage('🌿', '#ffecb3'), description: 'Soothes skin irritations and heals wounds.', cost: '$15' },
+      { name: 'Holy Basil (Tulsi)', image: makeImage('🌿', '#dcedc8'), description: 'Adaptogenic herb that helps reduce stress.', cost: '$14' },
+      { name: 'Feverfew', image: makeImage('🌿', '#d7ccc8'), description: 'Used to relieve migraines and inflammation.', cost: '$17' },
     ],
   },
 ];
